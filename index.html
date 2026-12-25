@@ -22,10 +22,10 @@ body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--sans)
 a{color:inherit}
 .eyebrow{font:500 .75rem var(--sans);letter-spacing:.2em;text-transform:uppercase;margin:0 0 20px;opacity:.75}
 .serif{font-family:var(--serif)}
-header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(20px,4vw,56px);mix-blend-mode:normal;color:var(--crema);transition:background .4s,color .4s}
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(20px,4vw,56px);mix-blend-mode:normal;color:var(--crema);}
 header.sol{background:var(--papel);color:var(--tinta);border-bottom:1px solid var(--linea)}
 header .logo{background:#fff;border-radius:8px;padding:4px 8px;display:block}header .logo img{height:52px;display:block}
-header nav a{margin-left:28px;font-size:.85rem;text-decoration:none;letter-spacing:.04em;opacity:.85}header nav a:hover{opacity:1}
+header nav a{display:inline-block;padding:14px 10px;margin-left:12px;font-size:.85rem;text-decoration:none;letter-spacing:.04em;opacity:.9}header nav a:hover{opacity:1}
 /* HERO */
 .hero{position:relative;min-height:100svh;background:var(--bosque);color:var(--crema);display:flex;flex-direction:column;justify-content:flex-end;padding:140px clamp(20px,4vw,56px) 0;overflow:hidden}
 .hero .big8{position:absolute;right:-2vw;top:50%;transform:translateY(-52%);font:300 italic min(62vw,78vh)/0.8 var(--serif);color:transparent;-webkit-text-stroke:1.5px rgba(201,226,101,.35);pointer-events:none;user-select:none}
@@ -75,7 +75,7 @@ header nav a{margin-left:28px;font-size:.85rem;text-decoration:none;letter-spaci
 .cont dl div{display:grid;grid-template-columns:150px 1fr;padding:20px 0;border-bottom:1px solid var(--linea);gap:16px}
 .cont dt{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gris);padding-top:4px}
 .cont dd{margin:0;font:300 1.35rem var(--serif)}
-.cont dd.pend{color:#9a7b1c;font-style:italic}
+.cont dd.pend{color:#74590d;font-style:italic}
 /* FOOTER */
 footer{background:var(--bosque);color:var(--crema);padding:70px clamp(20px,4vw,56px) 30px}
 footer .row{display:flex;gap:clamp(24px,5vw,80px);align-items:center;flex-wrap:wrap;max-width:1500px;margin:0 auto}
@@ -85,20 +85,22 @@ footer .row{display:flex;gap:clamp(24px,5vw,80px);align-items:center;flex-wrap:w
 .sello b{display:block;font:300 1.5rem/1.15 var(--serif)}.sello small{opacity:.7;font-size:.82rem}
 footer .logos{margin-left:auto;background:#fff;border-radius:10px;padding:8px 12px}footer .logos img{height:84px;display:block}
 footer .leg{max-width:1500px;margin:44px auto 0;border-top:1px solid rgba(244,239,228,.2);padding-top:18px;font-size:.8rem;opacity:.7}
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--lima);color:var(--bosque);padding:10px 16px;font-weight:600;text-decoration:none}.skip:focus{left:8px}
 :focus-visible{outline:2px solid var(--lima);outline-offset:3px}
 @media(max-width:900px){
- header nav{display:none}
+ header nav{display:flex;white-space:nowrap}header .logo img{height:44px}header nav a:first-child{display:none}header nav a{padding:14px 8px;margin-left:4px}
  .manif,.cont{grid-template-columns:1fr}.alexito{position:static;max-width:320px;margin:0 auto;order:-1}.manif .cols{columns:1}
  .lineas .top,.lineas .bar{display:none}
  .track{display:block;width:auto;height:auto}
  .panel{width:auto;height:auto;grid-template-columns:1fr;padding:80px 20px 60px;gap:28px}
- .panel .num{position:static;display:block;font-size:7rem;margin-bottom:-24px}
+ .panel .num{position:static;display:block;font-size:7rem;margin-bottom:0}
  footer .logos{margin-left:0}
 }
 @media(prefers-reduced-motion:reduce){.manif .lead .w{opacity:1!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#humanizacion">Saltar al contenido</a>
 <header id="hd">
 <a class="logo" href="#inicio" aria-label="Clínica Los Alerces"><img src="img/alerces.jpg" alt="Clínica Los Alerces"></a>
 <nav><a href="#humanizacion">Humanización</a><a href="#lineas">Líneas estratégicas</a><a href="#contacto">Contacto</a></nav>
