@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clínica Los Alerces · Centro de Humanización</title>
+<meta name="claude:search" content="Landing institucional editorial de una clínica sociosanitaria y su Centro de Humanización. Scroll suave con Lenis y animaciones GSAP: titular grande, texto que se revela al desplazarse, y un recorrido horizontal fijo por las ocho líneas estratégicas. Paleta verde bosque y crema con tipografía serif de contraste.">
+<meta name="description" content="Clínica Los Alerces y su Centro de Humanización: excelencia clínica con calor de hogar.">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Clínica Los Alerces · Centro de Humanización">
+<meta property="og:description" content="Humanizar es nuestra esencia, cuidar es nuestro compromiso. Excelencia clínica con calor de hogar.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#12281e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bosque:#12281e;--bosque2:#1c3a2b;--hoja:#8fb996;--lima:#c9e265;--crema:#f4efe4;--papel:#faf7f0;--tinta:#16241c;--gris:#5c675f;--linea:rgba(22,36,28,.18);--serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.eyebrow{font:500 .75rem var(--sans);letter-spacing:.2em;text-transform:uppercase;margin:0 0 20px;opacity:.75}
+.serif{font-family:var(--serif)}
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(20px,4vw,56px);mix-blend-mode:normal;color:var(--crema);transition:background .4s,color .4s}
+header.sol{background:var(--papel);color:var(--tinta);border-bottom:1px solid var(--linea)}
+header .logo{background:#fff;border-radius:8px;padding:4px 8px;display:block}header .logo img{height:52px;display:block}
+header nav a{margin-left:28px;font-size:.85rem;text-decoration:none;letter-spacing:.04em;opacity:.85}header nav a:hover{opacity:1}
+/* HERO */
+.hero{position:relative;min-height:100svh;background:var(--bosque);color:var(--crema);display:flex;flex-direction:column;justify-content:flex-end;padding:140px clamp(20px,4vw,56px) 0;overflow:hidden}
+.hero .big8{position:absolute;right:-2vw;top:50%;transform:translateY(-52%);font:300 italic min(62vw,78vh)/0.8 var(--serif);color:transparent;-webkit-text-stroke:1.5px rgba(201,226,101,.35);pointer-events:none;user-select:none}
+.hero h1{position:relative;font:300 clamp(2.6rem,8vw,7.6rem)/.98 var(--serif);letter-spacing:-.025em;margin:0 0 36px;max-width:13em}
+.hero h1 em{font-style:italic;color:var(--lima)}
+.hero .ln{display:block;overflow:hidden;padding-bottom:.08em}.hero .ln>span{display:block}
+.hero .row{position:relative;display:flex;justify-content:space-between;gap:32px;align-items:flex-end;padding-bottom:34px;flex-wrap:wrap}
+.hero .row p{max-width:30em;margin:0;font-size:1.05rem;opacity:.82}
+.hero .scrollhint{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.marquee{border-top:1px solid rgba(244,239,228,.2);overflow:hidden;white-space:nowrap;padding:18px 0;margin:0 calc(-1 * clamp(20px,4vw,56px))}
+.marquee .tk{display:inline-flex;gap:3rem;font:italic 300 1.6rem var(--serif);color:var(--hoja);will-change:transform}
+.marquee .tk span::after{content:"✦";margin-left:3rem;color:var(--lima);font-style:normal;font-size:1rem}
+/* MANIFIESTO */
+.manif{padding:clamp(90px,14vw,200px) clamp(20px,4vw,56px);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(32px,6vw,100px);max-width:1500px;margin:0 auto;align-items:start}
+.manif .lead{font:300 clamp(1.7rem,3.6vw,3.2rem)/1.2 var(--serif);letter-spacing:-.01em;margin:0 0 56px}
+.manif .lead .w{opacity:.14;display:inline-block;white-space:pre}
+.manif .cols{columns:2;column-gap:40px;color:var(--gris);font-size:1rem}.manif .cols p{margin:0 0 16px;break-inside:avoid}
+.manif .quote{margin-top:48px;font:italic 300 clamp(1.4rem,2.4vw,2rem)/1.25 var(--serif);color:var(--bosque2);border-top:1px solid var(--linea);padding-top:22px}
+.alexito{position:sticky;top:14vh;text-align:center}
+.alexito .disc{position:relative;aspect-ratio:1;border-radius:50%;background:var(--crema);display:grid;place-items:center;overflow:hidden}
+.alexito img{width:72%;margin-top:6%;height:auto;mix-blend-mode:multiply;will-change:transform}
+.alexito small{display:block;margin-top:14px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+/* LINEAS */
+.lineas{background:var(--bosque);color:var(--crema);position:relative;overflow:hidden}
+.lineas .top{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:96px clamp(20px,4vw,56px) 0;pointer-events:none;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase}
+.lineas .top b{font:300 1.4rem var(--serif);letter-spacing:0;text-transform:none;color:var(--lima)}
+.lineas .bar{position:absolute;z-index:5;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:34px;height:2px;background:rgba(244,239,228,.18)}
+.lineas .bar i{display:block;height:100%;width:100%;background:var(--lima);transform-origin:left;transform:scaleX(0)}
+.track{display:flex;width:max-content;height:100svh}
+.panel{width:100vw;height:100svh;flex:none;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:center;padding:150px clamp(20px,4vw,56px) 80px;position:relative}
+.panel+.panel{border-left:1px solid rgba(244,239,228,.14)}
+.panel .num{position:absolute;left:clamp(10px,3vw,40px);bottom:-.12em;font:300 italic clamp(9rem,26vw,24rem)/.8 var(--serif);color:transparent;-webkit-text-stroke:1.2px rgba(143,185,150,.28);pointer-events:none}
+.panel .pl{position:relative}.panel .ico{width:84px;height:84px;border-radius:50%;display:block;margin-bottom:26px}
+.panel h3{font:300 clamp(2rem,4.6vw,4.4rem)/1.02 var(--serif);letter-spacing:-.02em;margin:0 0 22px}
+.panel .def{font-size:clamp(.88rem,1.05vw,1.02rem);color:rgba(244,239,228,.72);max-width:34em;margin:0}
+.panel .pr{position:relative;list-style:none;margin:0;padding:0;counter-reset:s}
+.panel .pr li{display:flex;gap:22px;align-items:baseline;padding:clamp(10px,1.8vh,18px) 0;border-top:1px solid rgba(244,239,228,.2)}
+.panel .pr li:last-child{border-bottom:1px solid rgba(244,239,228,.2)}
+.panel .pr span{font:italic 300 1.1rem var(--serif);color:var(--lima);min-width:2.6em}
+.panel .pr p{margin:0;font:300 clamp(1.05rem,1.7vw,1.6rem)/1.25 var(--serif)}
+/* CONTACTO */
+.cont{padding:clamp(80px,12vw,170px) clamp(20px,4vw,56px);max-width:1500px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,100px)}
+.cont h2{font:300 clamp(2rem,5vw,4.4rem)/1.04 var(--serif);letter-spacing:-.02em;margin:0}
+.cont h2 em{color:var(--bosque2)}
+.cont p.i{color:var(--gris);max-width:30em}
+.cont dl{margin:0;border-top:1px solid var(--linea)}
+.cont dl div{display:grid;grid-template-columns:150px 1fr;padding:20px 0;border-bottom:1px solid var(--linea);gap:16px}
+.cont dt{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gris);padding-top:4px}
+.cont dd{margin:0;font:300 1.35rem var(--serif)}
+.cont dd.pend{color:#9a7b1c;font-style:italic}
+/* FOOTER */
+footer{background:var(--bosque);color:var(--crema);padding:70px clamp(20px,4vw,56px) 30px}
+footer .row{display:flex;gap:clamp(24px,5vw,80px);align-items:center;flex-wrap:wrap;max-width:1500px;margin:0 auto}
+.sello{display:flex;align-items:center;gap:18px;text-decoration:none}
+.sello img{width:112px;height:112px;border-radius:50%;object-fit:cover;background:#fff;display:block;transition:transform .6s}
+.sello:hover img{transform:rotate(30deg)}
+.sello b{display:block;font:300 1.5rem/1.15 var(--serif)}.sello small{opacity:.7;font-size:.82rem}
+footer .logos{margin-left:auto;background:#fff;border-radius:10px;padding:8px 12px}footer .logos img{height:84px;display:block}
+footer .leg{max-width:1500px;margin:44px auto 0;border-top:1px solid rgba(244,239,228,.2);padding-top:18px;font-size:.8rem;opacity:.7}
+:focus-visible{outline:2px solid var(--lima);outline-offset:3px}
+@media(max-width:900px){
+ header nav{display:none}
+ .manif,.cont{grid-template-columns:1fr}.alexito{position:static;max-width:320px;margin:0 auto;order:-1}.manif .cols{columns:1}
+ .lineas .top,.lineas .bar{display:none}
+ .track{display:block;width:auto;height:auto}
+ .panel{width:auto;height:auto;grid-template-columns:1fr;padding:80px 20px 60px;gap:28px}
+ .panel .num{position:static;display:block;font-size:7rem;margin-bottom:-24px}
+ footer .logos{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){.manif .lead .w{opacity:1!important}}
+</style>
+</head>
+<body>
+<header id="hd">
+<a class="logo" href="#inicio" aria-label="Clínica Los Alerces"><img src="img/alerces.jpg" alt="Clínica Los Alerces"></a>
+<nav><a href="#humanizacion">Humanización</a><a href="#lineas">Líneas estratégicas</a><a href="#contacto">Contacto</a></nav>
+</header>
+<main id="inicio">
+<section class="hero">
+<div class="big8" aria-hidden="true">8</div>
+<p class="eyebrow">Centro de Humanización Los Alerces</p>
+<h1 aria-label="Humanizar es nuestra esencia, cuidar es nuestro compromiso."><span class="ln"><span>Humanizar es</span></span><span class="ln"><span>nuestra <em>esencia</em>,</span></span><span class="ln"><span>cuidar es nuestro</span></span><span class="ln"><span><em>compromiso.</em></span></span></h1>
+<div class="row">
+<p>Cada persona tiene una historia, una identidad y una manera única de vivir su proceso de salud. Nuestro compromiso es reconocerla, respetarla y acompañarla.</p>
+<span class="scrollhint">Desplázate ↓</span>
+</div>
+<div class="marquee" aria-hidden="true"><div class="tk" id="tk"></div></div>
+</section>
+
+<section class="manif" id="humanizacion">
+<div>
+<p class="eyebrow">Mensaje institucional</p>
+<p class="lead" id="lead">En Clínica Los Alerces concebimos la humanización como una filosofía institucional que orienta nuestra manera de cuidar, acompañar, enseñar, investigar y gestionar la atención sociosanitaria.</p>
+<div class="cols">
+<p>Reconocemos a cada persona como un ser único, integral y multidimensional, cuya dignidad trasciende cualquier diagnóstico, condición de salud o grado de dependencia.</p>
+<p>Nuestro compromiso es favorecer una atención segura, personalizada, compasiva y respetuosa, integrando la excelencia técnica y científica con la sensibilidad humana.</p>
+<p>A través del Centro de Humanización Los Alerces, articulamos nuestro compromiso en ocho líneas estratégicas que sitúan a las personas, sus familias y nuestros equipos humanos en el centro del quehacer institucional.</p>
+<p>Porque humanizar no es solamente brindar un buen trato, sino construir una cultura del cuidado que reconozca la dignidad de las personas en cada encuentro, cada decisión y cada etapa de la vida.</p>
+</div>
+<p class="quote">Excelencia clínica con calor de hogar.</p>
+</div>
+<aside class="alexito"><div class="disc"><img id="alx" src="img/alexito.jpg" alt="Alexito, la mascota de Clínica Los Alerces, con uniforme clínico azul y el pulgar arriba"></div><small>Alexito, nuestra mascota</small></aside>
+</section>
+
+<section class="lineas" id="lineas">
+<div class="top"><span>Ocho líneas estratégicas</span><span><b id="cnt">01</b> / 08</span></div>
+<div class="track" id="track">
+<article class="panel" id="linea-1"><div class="pl"><img class="ico" src="img/linea1.png" alt="" width="84" height="84"><span class="num" aria-hidden="true">01</span><p class="eyebrow">Línea estratégica 1</p><h3>Formación e investigación</h3><p class="def">Desarrollo de conocimientos, competencias y evidencia sobre humanización, mediante actividades de formación e investigación dirigidas tanto hacia el interior de la organización como hacia actores externos, que contribuyan al desarrollo y mejora de prácticas humanizadas.</p></div><ol class="pr"><li><span>1.1</span><p>Formación interna e inducción</p></li><li><span>1.2</span><p>Formación externa (OTEC)</p></li><li><span>1.3</span><p>Extensión (Jornadas, seminarios, etc.)</p></li><li><span>1.4</span><p>Vinculación con el medio (Colaboraciones Ad honorem)</p></li><li><span>1.5</span><p>Investigación y difusión científica</p></li></ol></article>
+<article class="panel" id="linea-2"><div class="pl"><img class="ico" src="img/linea2.png" alt="" width="84" height="84"><span class="num" aria-hidden="true">02</span><p class="eyebrow">Línea estratégica 2</p><h3>Equipo interprofesional</h3><p class="def">Organización y funcionamiento colaborativo de profesionales y técnicos de distintas disciplinas para entregar una atención integrada, coordinada y centrada en las necesidades de las personas.</p></div><ol class="pr"><li><span>2.1</span><p>Planificación y evaluación interdisciplinaria</p></li><li><span>2.2</span><p>Coordinación y colaboración entre disciplinas</p></li><li><span>2.3</span><p>Continuidad interdisciplinaria de los cuidados</p></li><li><span>2.4</span><p>Evaluación y seguimiento interdisciplinario</p></li></ol></article>
+<article class="panel" id="linea-3"><div class="pl"><img class="ico" src="img/linea3.png" alt="" width="84" height="84"><span class="num" aria-hidden="true">03</span><p class="eyebrow">Línea estratégica 3</p><h3>Bienestar del usuario</h3><p class="def">Acciones destinadas a favorecer que la persona atendida experimente una atención digna, segura, personalizada y respetuosa de sus necesidades, preferencias y autonomía.</p></div><ol class="pr"><li><span>3.1</span><p>Dignidad y trato</p></li><li><span>3.2</span><p>Autonomía y participación</p></li><li><span>3.3</span><p>Experiencia y satisfacción</p></li><li><span>3.4</span><p>Confort y necesidades básicas</p></li><li><span>3.5</span><p>Seguridad y calidad en la atención</p></li></ol></article>
+<article class="panel" id="linea-4"><div class="pl"><img class="ico" src="img/linea4.png" alt="" width="84" height="84"><span class="num" aria-hidden="true">04</span><p class="eyebrow">Línea estratégica 4</p><h3>Apoyo e integración de la familia</h3><p class="def">Incorporación activa de la familia o acompañantes significativos en el proceso de atención y rehabilitación, respetando sus necesidades, preferencias y posibilidades de participación.</p></div><ol class="pr"><li><span>4.1</span><p>Información y orientación</p></li><li><span>4.2</span><p>Participación en el proceso de rehabilitación</p></li><li><span>4.3</span><p>Acompañamiento y apoyo a la familia</p></li><li><span>4.4</span><p>Educación y preparación para el cuidado</p></li></ol></article>
+<article class="panel" id="linea-5"><div class="pl"><img class="ico" src="img/linea5.png" alt="" width="84" height="84"><span class="num" aria-hidden="true">05</span><p class="eyebrow">Línea estratégica 5</p><h3>Comunicación</h3><p class="def">Promueve el intercambio de información clara, oportuna, empática y segura entre profesionales, usuarios y familias, mediante procesos y canales que faciliten la coordinación, la participación y la toma de decisiones compartida.</p></div><ol class="pr"><li><span>5.1</span><p>Comunicación dentro del equipo</p></li><li><span>5.2</span><p>Comunicación con el usuario y la familia</p></li><li><span>5.3</span><p>Procesos y canales de interacción</p></li><li><span>5.4</span><p>Comunicación en situaciones difíciles</p></li></ol></article>
+<article class="panel" id="linea-6"><div class="pl"><img class="ico" src="img/linea6.png" alt="" width="84" height="84"><span class="num" aria-hidden="true">06</span><p class="eyebrow">Línea estratégica 6</p><h3>Bienestar del equipo humano</h3><p class="def">Conjunto de acciones orientadas a promover la salud física, emocional, social y laboral del equipo humano, favoreciendo entornos de trabajo saludables, sostenibles y con sentido, que permitan desarrollar su potencial y entregar una atención humanizada.</p></div><ol class="pr"><li><span>6.1</span><p>Bienestar y autocuidado</p></li><li><span>6.2</span><p>Salud laboral y prevención del burnout</p></li><li><span>6.3</span><p>Clima y relaciones humanas</p></li><li><span>6.4</span><p>Reconocimiento y sentido de pertenencia</p></li></ol></article>
+<article class="panel" id="linea-7"><div class="pl"><img class="ico" src="img/linea7.png" alt="" width="84" height="84"><span class="num" aria-hidden="true">07</span><p class="eyebrow">Línea estratégica 7</p><h3>Cuidados al final de la vida</h3><p class="def">Conjunto de acciones orientadas a proporcionar una atención integral, compasiva y de calidad a las personas en la etapa final de la vida, respetando su dignidad, preferencias, valores y necesidades físicas, emocionales, sociales, espirituales y culturales, así como el apoyo a sus familias y seres significativos.</p></div><ol class="pr"><li><span>7.1</span><p>Dignidad y autonomía</p></li><li><span>7.2</span><p>Confort y alivio del sufrimiento</p></li><li><span>7.3</span><p>Presencia y acompañamiento integral</p></li><li><span>7.4</span><p>Familia y seres significativos</p></li><li><span>7.5</span><p>Despedida y duelo</p></li></ol></article>
+<article class="panel" id="linea-8"><div class="pl"><img class="ico" src="img/linea8.png" alt="" width="84" height="84"><span class="num" aria-hidden="true">08</span><p class="eyebrow">Línea estratégica 8</p><h3>Espacios humanizados</h3><p class="def">Diseño, adecuación y gestión de espacios físicos y virtuales que promuevan el bienestar, la seguridad, la accesibilidad y la experiencia significativa de usuarios, familias y equipos, integrando elementos naturales, funcionales y estéticos que favorezcan el cuidado y la humanización de la atención.</p></div><ol class="pr"><li><span>8.1</span><p>Naturaleza y diseño biofílico</p></li><li><span>8.2</span><p>Confort ambiental</p></li><li><span>8.3</span><p>Accesibilidad y seguridad</p></li><li><span>8.4</span><p>Privacidad, autonomía e interacción social</p></li><li><span>8.5</span><p>Participación y actividades significativas</p></li></ol></article>
+</div>
+<div class="bar"><i id="prog"></i></div>
+</section>
+
+<section class="cont" id="contacto">
+<div><p class="eyebrow">Contacto e información</p><h2>Información para <em class="serif">derivaciones</em> y consultas.</h2>
+<p class="i">Para solicitar información de la clínica o antecedentes para derivar a una persona, comparta este enlace o escríbanos.</p></div>
+<dl>
+<div><dt>Dirección</dt><dd class="pend">Pendiente</dd></div>
+<div><dt>Teléfono</dt><dd class="pend">Pendiente</dd></div>
+<div><dt>Correo</dt><dd class="pend">Pendiente</dd></div>
+<div><dt>Servicios</dt><dd class="pend">Pendiente</dd></div>
+</dl>
+</section>
+</main>
+<footer>
+<div class="row">
+<a class="sello" href="#lineas" aria-label="Ver las 8 líneas estratégicas"><img src="img/sello.jpg" alt="Sello: 8 líneas estratégicas"><span><b>8 líneas<br>estratégicas</b><small>Centro de Humanización Los Alerces</small></span></a>
+<div class="logos"><img src="img/logos.jpg" alt="CIECHLA, Clínica Los Alerces y Centro de Humanización Los Alerces"></div>
+</div>
+<p class="leg">© Clínica Los Alerces · Propuesta de sitio, pendiente de validación.</p>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="main.js"></script>
+</body></html>
