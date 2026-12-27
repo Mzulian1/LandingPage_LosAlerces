@@ -46,20 +46,23 @@
   });
   addEventListener('resize', function () { if (desktop() && hd.classList.contains('menu-open')) setMenu(false); });
 
-  /* ---------- Anclas: desplazamiento y apertura de fichas ---------- */
-  function openCard(el) { var d = el && el.matches('.lc') ? $('details', el) : null; if (d) d.open = true; }
-  // Posición real en la página: las secciones fijadas (pin) cambian su rect, así que se mide desde su contenedor.
-  function docTop(el) {
-    var sec = el.closest('main > section, .pin-spacer > section') || el, inner = 0, n = el;
-    while (n && n !== sec) { inner += n.offsetTop; n = n.offsetParent; }
-    var sp = sec.parentElement && sec.parentElement.classList.contains('pin-spacer') ? sec.parentElement : sec;
-    return sp.getBoundingClientRect().top + window.pageYOffset + (el === sec ? 0 : inner);
+  /* ---------- Anclas: el destino puede estar dentro de una pista horizontal ---------- */
+  function hh() { return hd.offsetHeight; }
+  // Punto de scroll vertical en el que un elemento queda al inicio de la vista
+  function posOf(el) {
+    var sec = el.closest('.hz');
+    if (!sec) return el.getBoundingClientRect().top + window.scrollY - hh() - 16;
+    var top = sec.getBoundingClientRect().top + window.scrollY - hh();
+    if (el === sec) return top;
+    var tk = $('.tk', sec), box = el.closest('.p') || el, gut = parseFloat(getComputedStyle(tk).paddingLeft);
+    if (box.offsetWidth > innerWidth - gut) box = el;           // panel más ancho que la pantalla: apuntar al elemento
+    var x = box.getBoundingClientRect().left - tk.getBoundingClientRect().left - gut;
+    return top + Math.max(0, Math.min(sec._dist || 0, x));
   }
-  function goTo(id) {
+  function goTo(id, now) {
     var t = id.length > 1 && document.getElementById(id.slice(1)); if (!t) return false;
-    openCard(t);
-    if (lenis) lenis.scrollTo(docTop(t) - (hd.offsetHeight + 16), { duration: 1.5 });
-    else t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    if (lenis) lenis.scrollTo(posOf(t), { duration: now ? 0 : 1.4, immediate: !!now });
+    else window.scrollTo({ top: posOf(t), behavior: reduce || now ? 'auto' : 'smooth' });
     history.replaceState(null, '', id);
     return true;
   }
@@ -70,7 +73,6 @@
     if (hd.contains(a)) { closeAll(); if (hd.classList.contains('menu-open')) setMenu(false); }
     if (goTo(id)) e.preventDefault();
   });
-  if (/^#linea-\d$/.test(location.hash)) openCard(document.getElementById(location.hash.slice(1)));
 
   /* ---------- Encabezado: se achica al bajar, nunca desaparece ---------- */
   function onScroll() { hd.classList.toggle('sh', window.scrollY > 24); }
@@ -141,42 +143,79 @@
     .from('.hero .eyebrow, .hero h1, .hero .lead, .hero .acts', { y: 18, opacity: 0, duration: 0.7, stagger: 0.08 })
     .from('.hi', { clipPath: 'inset(0 0 100% 0)', duration: 1.3, ease: 'power3.inOut' }, 0.1)
     .from('#himg', { scale: 1.2, duration: 1.6 }, 0.1);
-  gsap.to('#himg', { yPercent: -8, ease: 'none', scrollTrigger: { trigger: '.hi', start: 'top bottom', end: 'bottom top', scrub: true } });
 
-  // Cifras: el HTML trae el valor final; la cuenta es solo adorno
-  $$('.num').forEach(function (el) {
-    var to = +el.dataset.to, o = { v: 0 };
-    ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true, onEnter: function () {
-      el.textContent = '0';
-      gsap.to(o, { v: to, duration: 1.4, ease: 'power2.out', onUpdate: function () { el.textContent = Math.round(o.v); }, onComplete: function () { el.textContent = to; } });
-    } });
+  /* ---------- Recorrido: scroll vertical que mueve cada sección en horizontal ----------
+     El marco se fija con position:sticky (lo resuelve el navegador, sin saltos en celular);
+     GSAP solo mueve la pista con transform. */
+  var secs = $$('main > section');
+  function layout() {
+    secs.forEach(function (sec) {
+      var st = $('.st', sec), tk = $('.tk', sec);
+      sec.style.height = ''; sec.classList.add('hz');
+      var max = st.clientHeight - 16;
+      var fits = $$('.p', sec).every(function (p) { return p.offsetHeight <= max; });
+      if (!fits) sec.classList.remove('hz');                     // letra muy grande o pantalla baja: esa sección queda vertical
+      sec._dist = fits ? Math.max(0, tk.offsetWidth - st.clientWidth) : 0;
+      if (fits) sec.style.height = (st.offsetHeight + sec._dist) + 'px';
+    });
+  }
+  gsap.matchMedia().add('(min-height: 440px)', function () {
+    layout();
+    ScrollTrigger.addEventListener('refreshInit', layout);
+    secs.forEach(function (sec) {
+      var move = gsap.to($('.tk', sec), { x: function () { return -sec._dist; }, ease: 'none',
+        scrollTrigger: { trigger: sec, start: function () { return 'top ' + hh(); }, end: function () { return '+=' + Math.max(1, sec._dist); }, scrub: true, invalidateOnRefresh: true } });
+      if (!sec._dist) return;
+      // Las fotos se deslizan un poco dentro de su marco
+      $$('.hi img, .pic img', sec).forEach(function (img) {
+        gsap.fromTo(img, { xPercent: 0 }, { xPercent: -12, ease: 'none',
+          scrollTrigger: { trigger: img.parentNode, containerAnimation: move, start: 'left right', end: 'right left', scrub: true } });
+      });
+      // Cifras: el HTML trae el valor final; la cuenta es solo adorno
+      $$('.num', sec).forEach(function (el) {
+        var to = +el.dataset.to, o = { v: 0 };
+        ScrollTrigger.create({ trigger: el, containerAnimation: move, start: 'left 92%', once: true, onEnter: function () {
+          gsap.to(o, { v: to, duration: 1.2, ease: 'power2.out', onUpdate: function () { el.textContent = Math.round(o.v); }, onComplete: function () { el.textContent = to; } });
+        } });
+      });
+    });
+    return function () {
+      ScrollTrigger.removeEventListener('refreshInit', layout);
+      secs.forEach(function (sec) { sec.classList.remove('hz'); sec.style.height = ''; sec._dist = 0; });
+    };
   });
 
-  // Imágenes con máscara y desplazamiento propio
-  $$('.pic').forEach(function (p) {
-    var img = $('img', p);
-    gsap.from(p, { clipPath: 'inset(100% 0 0 0)', duration: 1.3, ease: 'power3.inOut', scrollTrigger: { trigger: p, start: 'top 88%', once: true } });
-    gsap.to(img, { yPercent: -8, ease: 'none', scrollTrigger: { trigger: p, start: 'top bottom', end: 'bottom top', scrub: true } });
+  // Con teclado: si el foco cae en un panel fuera de la vista, la página avanza hasta él
+  document.addEventListener('focusin', function (e) {
+    var sec = e.target.closest('.hz'); if (!sec) return;
+    $('.st', sec).scrollLeft = 0;
+    var r = e.target.getBoundingClientRect();
+    if (r.left < 0 || r.right > innerWidth) lenis ? lenis.scrollTo(posOf(e.target), { duration: 0.6 }) : window.scrollTo(0, posOf(e.target));
   });
-  gsap.to('.alx img', { yPercent: -5, ease: 'none', scrollTrigger: { trigger: '.alx', start: 'top bottom', end: 'bottom top', scrub: true } });
 
-  // Bloques: aparición corta; los títulos nunca se parten ni se enmascaran
-  ScrollTrigger.batch('.rv > *, .hd > *, .cl > *, .cr, .lc, .rl li, .bq, .wheel', {
-    start: 'top 92%', once: true,
-    onEnter: function (els) { gsap.from(els, { y: 16, opacity: 0, duration: 0.6, stagger: 0.06, ease: 'power2.out', clearProps: 'transform,opacity' }); }
+  // Celular: deslizar el dedo hacia el lado también avanza
+  var g = null;
+  document.addEventListener('touchstart', function (e) {
+    var t = e.touches[0];
+    g = e.touches.length === 1 && e.target.closest('.hz') && !e.target.closest('input,textarea,select') ? { x: t.clientX, y: t.clientY, on: null, v: 0, at: e.timeStamp } : null;
+  }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    if (!g || e.touches.length !== 1) { g = null; return; }
+    var t = e.touches[0], dx = g.x - t.clientX, dy = g.y - t.clientY;
+    if (g.on === null) { if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return; g.on = Math.abs(dx) > Math.abs(dy); }
+    if (!g.on) return;
+    window.scrollBy(0, dx);
+    g.v = dx / Math.max(1, e.timeStamp - g.at); g.at = e.timeStamp; g.x = t.clientX; g.y = t.clientY;
+  }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (g && g.on && lenis && e.timeStamp - g.at < 80 && Math.abs(g.v) > 0.15) lenis.scrollTo(window.scrollY + g.v * 260, { duration: 0.7 });
+    g = null;
+  }, { passive: true });
+
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
+  addEventListener('load', function () {
+    $$('main img[loading=lazy]').forEach(function (i) { i.loading = 'eager'; });  // para que no aparezcan tarde al avanzar de lado
+    ScrollTrigger.refresh();
+    if (location.hash.length > 1) goTo(location.hash, true);
   });
-  gsap.from('.facts li', { y: 16, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '.facts', start: 'top 94%', once: true } });
-
-
-  // Relato: cada sección sube y cubre a la anterior, que queda fija y se apaga mientras la tapan.
-  var caps = $$('main > section'), pie = $('footer'), seq = caps.concat([pie]);
-  seq.forEach(function (el, i) { el.style.position = 'relative'; el.style.zIndex = i + 1; });
-  var vh = function () { return window.innerHeight; };
-  caps.slice(0, -1).forEach(function (sec) {
-    ScrollTrigger.create({ trigger: sec, start: 'bottom bottom', end: function () { return '+=' + vh(); }, pin: true, pinSpacing: false, invalidateOnRefresh: true });
-    gsap.to(Array.prototype.slice.call(sec.children), { opacity: 0.2, y: -36, ease: 'none',
-      scrollTrigger: { trigger: sec, start: 'bottom bottom', end: function () { return '+=' + vh(); }, scrub: true, invalidateOnRefresh: true } });
-  });
-  $$('details').forEach(function (d) { d.addEventListener('toggle', function () { ScrollTrigger.refresh(); }); });
-  addEventListener('load', function () { ScrollTrigger.refresh(); });
 })();
