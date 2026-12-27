@@ -51,13 +51,17 @@
   // Punto de scroll vertical en el que un elemento queda al inicio de la vista
   function posOf(el) {
     var sec = el.closest('.hz');
+    if (el.closest('footer')) return document.documentElement.scrollHeight;
+    if (el.id === 'inicio') return 0;
+    if (el.id === 'derivar') return el.getBoundingClientRect().top + window.scrollY - hh();
     if (!sec) return el.getBoundingClientRect().top + window.scrollY - hh() - 16;
     var top = sec.getBoundingClientRect().top + window.scrollY - hh();
     if (el === sec) return top;
     var tk = $('.tk', sec), box = el.closest('.p') || el, gut = parseFloat(getComputedStyle(tk).paddingLeft);
     if (box.offsetWidth > innerWidth - gut) box = el;           // panel más ancho que la pantalla: apuntar al elemento
     var x = box.getBoundingClientRect().left - tk.getBoundingClientRect().left - gut;
-    return top + Math.max(0, Math.min(sec._dist || 0, x));
+    x = Math.max(0, Math.min(sec._dist || 0, x));
+    return top + (x > 0 ? x + (sec._hold || 0) : 0);
   }
   function goTo(id, now) {
     var t = id.length > 1 && document.getElementById(id.slice(1)); if (!t) return false;
@@ -144,30 +148,53 @@
     .from('.hi', { clipPath: 'inset(0 0 100% 0)', duration: 1.3, ease: 'power3.inOut' }, 0.1)
     .from('#himg', { scale: 1.2, duration: 1.6 }, 0.1);
 
-  /* ---------- Recorrido: scroll vertical que mueve cada sección en horizontal ----------
-     El marco se fija con position:sticky (lo resuelve el navegador, sin saltos en celular);
-     GSAP solo mueve la pista con transform. */
-  var secs = $$('main > section');
+  /* ---------- Recorrido ----------
+     Portada: fija; la siguiente sección sube y la cubre.
+     Secciones con pista (.tk): el scroll las mueve en horizontal y, al terminar, quedan fijas mientras la siguiente las cubre.
+     Contacto: contenido fijo, sin movimiento lateral. Pie: quieto detrás, se descubre al final.
+     Los marcos usan position:sticky (lo resuelve el navegador, sin saltos en celular); GSAP solo mueve transform y opacidad. */
+  var root = document.documentElement, hero = $('.hero'), foot = $('footer');
+  var secs = $$('main > section').filter(function (s) { return s !== hero && $('.tk', s); });
+  var stack = [hero].concat(secs);
+  $$('main > section').forEach(function (s, i) { s.style.zIndex = i + 1; });
+  stack.forEach(function (s) { var v = document.createElement('div'); v.className = 'vl'; $('.st', s).appendChild(v); });
+
   function layout() {
-    secs.forEach(function (sec) {
-      var st = $('.st', sec), tk = $('.tk', sec);
-      sec.style.height = ''; sec.classList.add('hz');
+    root.classList.add('mv');
+    if (foot.offsetHeight > innerHeight - hh()) root.classList.remove('mv');   // pie más alto que la pantalla: pasa normal
+    stack.concat([$('#derivar')]).forEach(function (s) { s.style.height = ''; s.style.marginTop = ''; });
+    stack.forEach(function (sec) {
+      var st = $('.st', sec), tk = $('.tk', sec), isHero = sec === hero;
+      sec.classList.add(isHero ? 'fx' : 'hz');
       var max = st.clientHeight - 16;
-      var fits = $$('.p', sec).every(function (p) { return p.offsetHeight <= max; });
-      if (!fits) sec.classList.remove('hz');                     // letra muy grande o pantalla baja: esa sección queda vertical
-      sec._dist = fits ? Math.max(0, tk.offsetWidth - st.clientWidth) : 0;
-      if (fits) sec.style.height = (st.offsetHeight + sec._dist) + 'px';
+      var fits = isHero ? $('.ht').offsetHeight + (innerWidth > 900 ? 40 : 110) <= max
+                        : $$('.p', sec).every(function (p) { return p.offsetHeight <= max; });
+      if (!fits) sec.classList.remove('fx', 'hz');              // letra muy grande o pantalla baja: esa sección queda vertical
+      sec._ph = fits ? st.offsetHeight : 0;
+      sec._hold = fits && !isHero ? Math.round(sec._ph * 0.1) : 0;             // pausa breve al llegar y antes de salir
+      sec._dist = fits && !isHero ? Math.max(0, tk.offsetWidth - st.clientWidth) : 0;
+      if (!fits) return;
+      sec.style.height = (sec._ph * 2 + sec._hold * 2 + sec._dist) + 'px';      // el último alto de pantalla es para que la siguiente la cubra
+      sec.nextElementSibling.style.marginTop = -sec._ph + 'px';
     });
   }
   gsap.matchMedia().add('(min-height: 440px)', function () {
+    var soft = matchMedia('(pointer: coarse)').matches ? 0.35 : true;            // en celular suaviza el paso del dedo
     layout();
     ScrollTrigger.addEventListener('refreshInit', layout);
+    stack.forEach(function (sec) {
+      // Mientras la cubren, la sección se queda quieta, retrocede apenas y se oscurece
+      gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: sec, invalidateOnRefresh: true, scrub: true,
+        start: function () { return 'bottom-=' + sec._ph + ' ' + (hh() + sec._ph); }, end: function () { return '+=' + Math.max(1, sec._ph); } } })
+        .fromTo($('.vl', sec), { opacity: 0 }, { opacity: function () { return sec._ph ? 0.45 : 0; } }, 0)
+        .fromTo($('.tk', sec), { y: 0 }, { y: function () { return -sec._ph * 0.08; } }, 0);
+    });
     secs.forEach(function (sec) {
       var move = gsap.to($('.tk', sec), { x: function () { return -sec._dist; }, ease: 'none',
-        scrollTrigger: { trigger: sec, start: function () { return 'top ' + hh(); }, end: function () { return '+=' + Math.max(1, sec._dist); }, scrub: true, invalidateOnRefresh: true } });
+        scrollTrigger: { trigger: sec, start: function () { return 'top ' + (hh() - sec._hold); }, end: function () { return '+=' + Math.max(1, sec._dist); }, scrub: soft, invalidateOnRefresh: true } });
       if (!sec._dist) return;
       // Las fotos se deslizan un poco dentro de su marco
-      $$('.hi img, .pic img', sec).forEach(function (img) {
+      $$('.pic img', sec).forEach(function (img) {
         gsap.fromTo(img, { xPercent: 0 }, { xPercent: -12, ease: 'none',
           scrollTrigger: { trigger: img.parentNode, containerAnimation: move, start: 'left right', end: 'right left', scrub: true } });
       });
@@ -181,12 +208,17 @@
     });
     return function () {
       ScrollTrigger.removeEventListener('refreshInit', layout);
-      secs.forEach(function (sec) { sec.classList.remove('hz'); sec.style.height = ''; sec._dist = 0; });
+      root.classList.remove('mv');
+      stack.forEach(function (sec) { sec.classList.remove('hz', 'fx'); sec.style.height = ''; sec.nextElementSibling.style.marginTop = ''; sec._dist = sec._ph = sec._hold = 0; });
     };
   });
 
   // Con teclado: si el foco cae en un panel fuera de la vista, la página avanza hasta él
   document.addEventListener('focusin', function (e) {
+    if (foot.contains(e.target) && root.classList.contains('mv')) {        // el pie fijo puede estar tapado
+      if (window.scrollY + innerHeight < root.scrollHeight - 4) lenis ? lenis.scrollTo(root.scrollHeight, { duration: 0.6 }) : window.scrollTo(0, root.scrollHeight);
+      return;
+    }
     var sec = e.target.closest('.hz'); if (!sec) return;
     $('.st', sec).scrollLeft = 0;
     var r = e.target.getBoundingClientRect();
