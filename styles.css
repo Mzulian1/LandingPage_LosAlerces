@@ -202,3 +202,50 @@ footer a{color:#e8ebd6}
  .fcols{grid-template-columns:1fr}
 }
 @media(max-width:640px){.lcs{grid-template-columns:1fr}.row2{grid-template-columns:1fr}.dl div{grid-template-columns:1fr;gap:2px}.seal{border-radius:24px}}
+
+/* ---------- Versión 3 · dirección "Hogar clínico": editorial, cálida, sobria ---------- */
+h1{font-weight:400;font-size:clamp(2.3rem,5vw,4.1rem);line-height:1.06;letter-spacing:-.025em}
+h2{font-weight:400;font-size:clamp(1.9rem,3.4vw,2.9rem);line-height:1.1;letter-spacing:-.02em}
+.eyebrow{display:flex;align-items:center;gap:14px;color:var(--cafe)}
+.eyebrow::before{content:"";flex:none;width:34px;height:1px;background:var(--cafe)}
+.lead{font-size:1.25rem;line-height:1.65}
+.sec{padding:clamp(76px,10vw,132px) 0}
+.sec+.sec:not(.tint):not(.white),.tint+.sec:not(.tint):not(.white){border-top:1px solid var(--linea)}
+.sec p{max-width:38em}
+.hero{padding-top:clamp(36px,6vw,84px)}
+.facts{border-top:1px solid var(--cafe);margin-top:clamp(44px,6vw,80px)}
+.facts .num{font-weight:200;font-size:clamp(3.8rem,6vw,5.6rem)}
+.pic,.hi{border-radius:6px 6px 120px 6px}
+.hi{border-radius:6px 6px 140px 6px}
+.band{background:var(--o900);padding:clamp(64px,9vw,112px) 0;border-top:1px solid var(--cafe)}
+.bq{font-weight:200;font-size:clamp(2rem,5.2vw,4rem);max-width:15em;margin:0 auto}
+.bq::before{content:"";display:block;width:56px;height:1px;background:var(--o100);margin:0 auto 28px}
+
+/* rueda como pieza central */
+#rueda .two{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.wheel{max-width:620px}
+.wheel>img{box-shadow:0 40px 70px -48px rgba(43,51,24,.55)}
+
+/* líneas: lista numerada, una por fila, con filetes finos */
+.lcs{grid-template-columns:1fr;gap:0;max-width:920px;border-top:1px solid var(--cafe)}
+.lc details,.lc details[open]{background:transparent;border:0;border-bottom:1px solid var(--linea);border-radius:0}
+.lc summary{grid-template-columns:64px 52px 1fr auto;grid-template-areas:"n i t m";align-items:center;gap:0 18px;padding:22px 4px;border-radius:0}
+.lc summary img{grid-area:i;width:44px;height:44px;margin:0}
+.lc .ln{grid-area:n;font:200 2.6rem/1 var(--disp);letter-spacing:-.02em;text-transform:none;color:var(--o700);font-size:0}
+.lc .ln::after{content:attr(data-n);font-size:2.6rem}
+.lc .lt{grid-area:t;font-weight:400;font-size:clamp(1.2rem,2.2vw,1.6rem)}
+.lc .lm{grid-area:m;margin:0;font-size:.88rem}
+.lc details[open] summary{padding-bottom:12px}
+.lc details[open] .lt{color:var(--o700)}
+.lb{padding:0 4px 28px 134px}
+.lb p{max-width:40em}
+.lb li:first-child{border-top:0}
+@media(max-width:700px){
+ .lc summary{grid-template-columns:44px 1fr;grid-template-areas:"n t" "n m";gap:2px 14px}
+ .lc summary img{display:none}.lc .lm{margin-top:2px}
+ .lb{padding-left:58px}
+ .pic,.hi{border-radius:6px 6px 72px 6px}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,.bq{text-wrap:balance}
+a,button,summary{touch-action:manipulation}
