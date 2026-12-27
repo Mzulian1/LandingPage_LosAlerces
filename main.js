@@ -48,10 +48,17 @@
 
   /* ---------- Anclas: desplazamiento y apertura de fichas ---------- */
   function openCard(el) { var d = el && el.matches('.lc') ? $('details', el) : null; if (d) d.open = true; }
+  // Posición real en la página: las secciones fijadas (pin) cambian su rect, así que se mide desde su contenedor.
+  function docTop(el) {
+    var sec = el.closest('main > section, .pin-spacer > section') || el, inner = 0, n = el;
+    while (n && n !== sec) { inner += n.offsetTop; n = n.offsetParent; }
+    var sp = sec.parentElement && sec.parentElement.classList.contains('pin-spacer') ? sec.parentElement : sec;
+    return sp.getBoundingClientRect().top + window.pageYOffset + (el === sec ? 0 : inner);
+  }
   function goTo(id) {
     var t = id.length > 1 && document.getElementById(id.slice(1)); if (!t) return false;
     openCard(t);
-    if (lenis) lenis.scrollTo(t, { offset: -(hd.offsetHeight + 16), duration: 1.5 });
+    if (lenis) lenis.scrollTo(docTop(t) - (hd.offsetHeight + 16), { duration: 1.5 });
     else t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     history.replaceState(null, '', id);
     return true;
@@ -160,5 +167,16 @@
   });
   gsap.from('.facts li', { y: 16, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '.facts', start: 'top 94%', once: true } });
 
+
+  // Relato: cada sección sube y cubre a la anterior, que queda fija y se apaga mientras la tapan.
+  var caps = $$('main > section'), pie = $('footer'), seq = caps.concat([pie]);
+  seq.forEach(function (el, i) { el.style.position = 'relative'; el.style.zIndex = i + 1; });
+  var vh = function () { return window.innerHeight; };
+  caps.slice(0, -1).forEach(function (sec) {
+    ScrollTrigger.create({ trigger: sec, start: 'bottom bottom', end: function () { return '+=' + vh(); }, pin: true, pinSpacing: false, invalidateOnRefresh: true });
+    gsap.to(Array.prototype.slice.call(sec.children), { opacity: 0.2, y: -36, ease: 'none',
+      scrollTrigger: { trigger: sec, start: 'bottom bottom', end: function () { return '+=' + vh(); }, scrub: true, invalidateOnRefresh: true } });
+  });
+  $$('details').forEach(function (d) { d.addEventListener('toggle', function () { ScrollTrigger.refresh(); }); });
   addEventListener('load', function () { ScrollTrigger.refresh(); });
 })();
